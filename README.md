@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/brand/institutions.png" width="820" alt="Tencent Hunyuan, Institute of Automation, Chinese Academy of Sciences, The Hong Kong Polytechnic University, Peking University"></p>
 
 <h1 align="center">WorldMirror 3.0</h1>
-<p align="center">3D reconstruction from unordered images or streaming video</p>
+<p align="center">Scalable and accurate 3D reconstruction from unordered images or streaming video</p>
 <p align="center">We will open-source both <strong>WorldMirror 3</strong> and <strong>Delta3R</strong> in this repository.<br>A little ⭐ <strong>Star</strong> makes our day! Hit 👀 <strong>Watch</strong> to see what’s coming!</p>
 
 <table>
@@ -10,7 +10,7 @@
     <td width="50%" align="center"><span class="model-heading"><span class="method"><img src="assets/brand/delta3r.svg" width="26" height="26" align="absmiddle" alt=""> <strong>AutoRegressive</strong></span> <span>(Delta3R)</span></span></td>
   </tr>
   <tr>
-    <td align="center">Unordered <strong>Multi-view Input</strong></td>
+    <td align="center"><strong>Unordered Multi-view Input</strong></td>
     <td align="center"><strong>Streaming Video Input</strong></td>
   </tr>
   <tr>
