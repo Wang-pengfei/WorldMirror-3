@@ -14,8 +14,8 @@
     <td align="center"><strong>Streaming Video Input</strong></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/buttons/worldmirror3-project.svg" alt="Project Page" height="34"></a> <img src="assets/buttons/worldmirror3-paper.svg" alt="Paper (not yet available)" height="34"> <img src="assets/buttons/worldmirror3-model.svg" alt="Model (not yet available)" height="34"></td>
-    <td align="center"><a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/buttons/delta3r-project.svg" alt="Project Page" height="34"></a> <a href="https://dekuliutesla.github.io/delta3r.github.io/main.pdf?v=61"><img src="assets/buttons/delta3r-paper.svg" alt="Paper" height="34"></a> <img src="assets/buttons/delta3r-model.svg" alt="Model (not yet available)" height="34"></td>
+    <td align="center"><a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/buttons/worldmirror3-project.svg" alt="Project Page" height="34"></a> <a href="https://arxiv.org/abs/2612.30758"><img src="assets/buttons/worldmirror3-paper.svg" alt="WorldMirror 3 on arXiv" height="34"></a> <img src="assets/buttons/worldmirror3-model.svg" alt="Model (not yet available)" height="34"></td>
+    <td align="center"><a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/buttons/delta3r-project.svg" alt="Project Page" height="34"></a> <a href="https://arxiv.org/abs/2612.31363"><img src="assets/buttons/delta3r-paper.svg" alt="Delta3R on arXiv" height="34"></a> <img src="assets/buttons/delta3r-model.svg" alt="Model (not yet available)" height="34"></td>
   </tr>
   <tr>
     <td align="center" valign="middle"><a href="https://wang-pengfei.github.io/WorldMirror3_page/#architecture"><img src="assets/worldmirror3.svg" width="339" alt="Cross-view reasoning" title="View the full architecture on the project page"></a></td>
@@ -31,3 +31,35 @@
 <p align="center"><sub>Ranges run from center to edge. Farther out is better. Open lines show partial results. Each chart uses its own metrics.</sub></p>
 
 <p align="center">Curious about more details about our methods and results? Check out our <strong>project pages</strong> and <strong>papers</strong>!&nbsp;😊</p>
+
+## Citation
+
+If you use WorldMirror 3 or Delta3R in your research, please cite the corresponding paper.
+
+### WorldMirror 3
+
+```bibtex
+@misc{wang2026worldmirror3scalablefeedforward,
+  title={WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention},
+  author={Pengfei Wang and Zhenwei Wang and Yijia Guo and Yang Liu and Hao Yu and Junta Wu and Penghao Zhao and Jinhao Zhang and Tengfei Wang and Lei Zhang and Chunchao Guo},
+  year={2026},
+  eprint={2612.30758},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.30758},
+}
+```
+
+### Delta3R
+
+```bibtex
+@misc{liu2026delta3rdeltamemorystreaming,
+  title={Delta3R: Delta Memory for Streaming 3D Reconstruction},
+  author={Yang Liu and Zhenwei Wang and Yijia Guo and Pengfei Wang and Chenjie Cao and Junta Wu and Penghao Zhao and Jinhao Zhang and Junran Peng and Tengfei Wang and Chunchao Guo and Zhaoxiang Zhang},
+  year={2026},
+  eprint={2612.31363},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.31363},
+}
+```
