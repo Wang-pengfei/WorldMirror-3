@@ -1,0 +1,54 @@
+model:
+  img_size: 512
+  patch_size: 16
+  embed_dim: 1024
+  depth: 24
+  num_heads: 16
+  mlp_ratio: 4.0
+  num_register_tokens: 16
+  enable_cam: true
+  enable_depth: true
+  enable_cond: true
+  backbone_style: dinov3
+  dpt_upsample_style: deconv
+  cam_head_style: straight
+  aggregator_register_attention_block_indices:
+  - 0
+  - 2
+  - 3
+  - 5
+  - 6
+  - 8
+  - 9
+  separate_camera_condition_tokens: true
+  extra_cam_token_idxs:
+  - 16
+  - 20
+  enable_depth_aux: true
+  depth_aux_layer_idxs:
+  - 16
+  - 20
+  depth_aux_style: lowres_probe
+  enable_serial_attn: true
+  serial_replaces_inter_frame: true
+  serial_layers:
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  serial_update_layers:
+  - 16
+  - 20
+  serial_patch_size:
+  - 4096
+  - 2048
+  serial_orders:
+  - hilbert
+  - hilbert-trans
+  serial_depth: 16
+  serial_rotate_per_layer: true
+  serial_include_prefix_kv: true
+  serial_register_see_patch: true

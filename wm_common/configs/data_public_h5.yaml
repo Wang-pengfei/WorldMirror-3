@@ -1,0 +1,294 @@
+# Public academic H5 mixture. Use data.include=[scannet] for a subset.
+# Names select a loader; ids select one variant when a loader has two roots.
+data:
+  mode: h5
+  packed_run: null                # Public run directory for mode=packed_plan
+  include: []
+  seed: ${seed}
+  batch_size: 1                     # Validation and synthetic data only
+  num_workers: 8
+  prefetch_factor: 2
+  pin_memory: true
+  sampler:
+    min_view_size: 1
+    max_img_tokens: 40000
+    aspect_ratio_range: [0.5, 2.0]
+    num_pixels_range: [100000, 300000]
+    decay: 0.5
+    allview_p: 0.2
+  defaults:
+    split: train
+    patch_size: ${model.patch_size}
+    num_views: 64                   # Maximum images per data replica (one SP × CP group)
+    resolution: [512, 384]          # Fixed-size fallback outside the token sampler
+    aug_crop: 0.77
+    seq_aug_crop: 0.5
+    augmentation:
+      apply_aug: true
+      color_jitter:
+        brightness: 0.5
+        contrast: 0.5
+        saturation: 0.5
+        hue: 0.1
+        p: 0.9
+      gray_scale: true
+      gau_blur: false
+  train_datasets:
+    - name: a2d2
+      root: ${paths.a2d2}
+      samples_per_epoch: 390
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 90.0, infinidepth_edge_rtol: 0.05, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 20}
+    - name: adt
+      root: ${paths.adt}
+      samples_per_epoch: 2540
+      kwargs: {rgb_src: synthetic, edge_mask_rtol: 0.1, video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 4}
+    - name: ase
+      root: ${paths.ase}
+      samples_per_epoch: 4979
+      kwargs: {edge_mask_rtol: 0.1, video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 3}
+    - name: bedlam
+      root: ${paths.bedlam}
+      samples_per_epoch: 363
+      kwargs: {video_prob: 0.5, block_shuffle: 25, fix_interval_prob: 0.5, max_interval: 1}
+    - name: behavior1k
+      root: ${paths.behavior1k}
+      samples_per_epoch: 1000
+      kwargs: {edge_mask_rtol: 0.0, far_clamp_m: 0.0, video_prob: 0.5, block_shuffle: 8, fix_interval_prob: 0.5, max_interval: 12}
+    - name: blendedmvs
+      root: ${paths.blendedmvs}
+      samples_per_epoch: 1354
+      kwargs: {edge_mask_rtol: 0.1}
+    - name: card
+      root: ${paths.card}
+      samples_per_epoch: 937
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 90.0, infinidepth_edge_rtol: 0.05, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 2}
+    - name: co3d
+      root: ${paths.co3d}
+      samples_per_epoch: 2711
+      kwargs: {depth_enhancement: false, normal_enhancement: true, edge_mask_rtol: 0.01, video_prob: 1.0, block_shuffle: -1,
+          fix_interval_prob: 0.9, max_interval: 4}
+    - name: ddad
+      root: ${paths.ddad}
+      samples_per_epoch: 241
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 200.0, infinidepth_edge_rtol: 0.05, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 15}
+    - name: dl3dv
+      root: ${paths.dl3dv}
+      samples_per_epoch: 1951
+      kwargs: {depth_enhancement: false, normal_enhancement: true, edge_mask_rtol: 0.1, video_prob: 0.5, block_shuffle: 25,
+          fix_interval_prob: 0.5, max_interval: 20}
+    - name: dsec
+      root: ${paths.dsec}
+      samples_per_epoch: 319
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 55.0, infinidepth_edge_rtol: 0.01, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 5}
+    - name: gauuscene
+      root: ${paths.gauuscene}
+      samples_per_epoch: 80
+      kwargs: {normal_enhancement: true, edge_mask_rtol: 0.0, video_prob: 0.8, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 20}
+    - name: gtasfm
+      root: ${paths.gtasfm}
+      samples_per_epoch: 4295
+      kwargs: {video_prob: 0.5, block_shuffle: 16, fix_interval_prob: 0.5, max_interval: 4}
+    - name: habitat
+      root: ${paths.habitat}
+      samples_per_epoch: 1244
+    - name: hypersim
+      root: ${paths.hypersim}
+      samples_per_epoch: 4233
+      kwargs: {video_prob: 0.5, block_shuffle: 16, fix_interval_prob: 0.5, max_interval: 1}
+    - name: kitscenes
+      root: ${paths.kitscenes}
+      samples_per_epoch: 2841
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.7, max_interval: 10}
+    - name: kitti360
+      root: ${paths.kitti360}
+      samples_per_epoch: 100
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          video_prob: 0.5, block_shuffle: 8, fix_interval_prob: 0.5, max_interval: 12}
+    - name: mapfree
+      root: ${paths.mapfree}
+      samples_per_epoch: 1659
+      kwargs: {depth_enhancement: false, normal_enhancement: true, edge_mask_rtol: 0.02, video_prob: 0.8, block_shuffle: 16,
+          fix_interval_prob: 0.5, max_interval: 30}
+    - name: matrixcity
+      root: ${paths.matrixcity}
+      samples_per_epoch: 3516
+      kwargs: {edge_mask_rtol: 0.05, video_prob: 0.5, block_shuffle: 16, fix_interval_prob: 0.5}
+    - name: megadepth
+      root: ${paths.megadepth}
+      samples_per_epoch: 994
+      kwargs: {depth_enhancement: false, normal_enhancement: true, edge_mask_rtol: 0.01}
+    - name: megadepth_x
+      root: ${paths.megadepth_x}
+      samples_per_epoch: 1170
+      kwargs: {normal_enhancement: true, video_prob: 0.3, block_shuffle: 25, fix_interval_prob: 0.5, max_interval: 20}
+    - name: midair
+      root: ${paths.midair}
+      samples_per_epoch: 3851
+      kwargs: {video_prob: 0.6, block_shuffle: -1, fix_interval_prob: 0.5, max_interval: 20}
+    - name: mill19
+      root: ${paths.mill19}
+      samples_per_epoch: 80
+      kwargs: {normal_enhancement: true, edge_mask_rtol: 0.0, video_prob: 0.8, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 20}
+    - name: mp3d
+      root: ${paths.mp3d}
+      samples_per_epoch: 573
+      kwargs: {depth_enhancement: false, normal_enhancement: true}
+    - name: mvs_synth
+      root: ${paths.mvs_synth}
+      samples_per_epoch: 4979
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 2}
+    - name: omnigame
+      root: ${paths.omnigame}
+      samples_per_epoch: 4829
+      kwargs: {cam_name: cam_0, max_valid_depth_m: 600.0, video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.0, max_interval: 25}
+    - name: omniobject3d
+      root: ${paths.omniobject3d}
+      samples_per_epoch: 2712
+      kwargs: {video_prob: 0.0, block_shuffle: -1, fix_interval_prob: 0.5, max_interval: 100}
+    - name: pandaset
+      root: ${paths.pandaset}
+      samples_per_epoch: 1988
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 200.0, infinidepth_edge_rtol: 0.05, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 15}
+    - name: pointodyssey
+      root: ${paths.pointodyssey}
+      samples_per_epoch: 253
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 5}
+    - name: sailvos
+      root: ${paths.sailvos}
+      samples_per_epoch: 2028
+      kwargs: {video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7, max_interval: 20}
+    - name: scannet
+      root: ${paths.scannet}
+      samples_per_epoch: 1044
+      kwargs: {depth_enhancement: false, normal_enhancement: true, video_prob: 0.6, block_shuffle: 16, fix_interval_prob: 0.6,
+          max_interval: 30}
+    - name: scannetpp
+      id: scannetpp_dslr_iphone
+      root: ${paths.scannetpp_dslr_iphone}
+      samples_per_epoch: 1477
+      kwargs: {depth_enhancement: false, normal_enhancement: true, video_prob: 0.8, block_shuffle: 16, fix_interval_prob: 0.5,
+          max_interval: 3}
+    - name: scannetpp
+      id: scannetpp_dslr
+      root: ${paths.scannetpp_dslr}
+      samples_per_epoch: 1739
+      kwargs: {normal_enhancement: true, video_prob: 0.8, block_shuffle: 16, fix_interval_prob: 0.5, max_interval: 3}
+    - name: scenenet
+      root: ${paths.scenenet}
+      samples_per_epoch: 1244
+      kwargs: {video_prob: 1.0, block_shuffle: 16, fix_interval_prob: 0.9, max_interval: 10}
+    - name: spring
+      root: ${paths.spring}
+      samples_per_epoch: 409
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 5}
+    - name: tartanair
+      id: tartanair_v1
+      root: ${paths.tartanair}
+      samples_per_epoch: 2643
+      kwargs: {video_prob: 1.0, block_shuffle: 16, fix_interval_prob: 0.9, max_interval: 20}
+    - name: tartanair
+      id: tartanair_v2
+      root: ${paths.tartanair_v2}
+      samples_per_epoch: 3110
+      kwargs: {video_prob: 1.0, block_shuffle: 16, fix_interval_prob: 0.9, max_interval: 20}
+    - name: tartanground
+      root: ${paths.tartanground}
+      samples_per_epoch: 3110
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, polar_face_prob: 0.05, video_prob: 1.0, block_shuffle: -1,
+          fix_interval_prob: 0.7, max_interval: 10}
+    - name: taskonomy
+      root: ${paths.taskonomy}
+      samples_per_epoch: 1739
+      kwargs: {normal_enhancement: true, video_prob: 0.3, block_shuffle: 25, fix_interval_prob: 0.5, max_interval: 20}
+    - name: uavscenes
+      root: ${paths.uavscenes}
+      samples_per_epoch: 80
+      kwargs: {normal_enhancement: true, edge_mask_rtol: 0.0, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.6,
+          max_interval: 15}
+    - name: unreal4k
+      root: ${paths.unreal4k}
+      samples_per_epoch: 763
+      kwargs: {video_prob: 0.5, block_shuffle: -1, fix_interval_prob: 0.5, max_interval: 2}
+    - name: urbanscene3d
+      root: ${paths.urbanscene3d}
+      samples_per_epoch: 89
+      kwargs: {normal_enhancement: true, video_prob: 0.9, block_shuffle: 16, fix_interval_prob: 0.6, max_interval: 12}
+    - name: vkitti2
+      root: ${paths.vkitti2}
+      samples_per_epoch: 4815
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 5}
+    - name: waymo_v2
+      root: ${paths.waymo_v2}
+      samples_per_epoch: 2841
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, depth_enhancement: true, normal_enhancement: true,
+          far_clamp_m: 75.0, infinidepth_edge_rtol: 0.05, video_prob: 0.9, block_shuffle: -1, fix_interval_prob: 0.7,
+          max_interval: 10}
+    - name: wildrgbd
+      root: ${paths.wildrgbd}
+      samples_per_epoch: 2711
+      kwargs: {depth_enhancement: false, normal_enhancement: true, edge_mask_rtol: 0.01, video_prob: 1.0, block_shuffle: -1,
+          fix_interval_prob: 0.9, max_interval: 4}
+    - name: droid
+      root: ${paths.droid}
+      samples_per_epoch: 1476
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 3}
+    - name: xperience
+      root: ${paths.xperience}
+      samples_per_epoch: 368
+      kwargs: {video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 0.9, max_interval: 10}
+    - name: holo360d
+      root: ${paths.holo360d}
+      samples_per_epoch: 500
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, group: cube_720, frame_sample_window: 15, polar_face_prob: 0.05,
+          video_prob: 1.0, block_shuffle: 8, fix_interval_prob: 0.5, max_interval: 4}
+    - name: panocarla
+      root: ${paths.panocarla}
+      samples_per_epoch: 100
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, group: cube_600, frame_sample_window: 15, polar_face_prob: 0.05,
+          video_prob: 0.5, block_shuffle: 8, fix_interval_prob: 0.5, max_interval: 12}
+    - name: rawmantic
+      root: ${paths.rawmantic}
+      samples_per_epoch: 2000
+      kwargs: {sample_probs: {random: 0.1, temporal: 0.75, spatial: 0.15}, video_prob: 1.0, block_shuffle: -1, fix_interval_prob: 1.0,
+          max_interval: 16}
+    - name: arkitscenes
+      enabled: false
+      root: ${paths.arkitscenes}
+      samples_per_epoch: 1500
+      kwargs: {video_prob: 0.9, max_interval: 10}
+    - name: dynamic_replica
+      enabled: false
+      root: ${paths.dynamic_replica}
+      samples_per_epoch: 500
+      kwargs: {video_prob: 1.0, max_interval: 5}
+  single_view_train_datasets:
+    - name: eden
+      root: ${paths.eden}
+      samples_per_epoch: 500
+    - name: threedkb
+      root: ${paths.threedkb}
+      samples_per_epoch: 500
+    - name: synscapes
+      root: ${paths.synscapes}
+      samples_per_epoch: 500
+    - name: urbansyn
+      root: ${paths.urbansyn}
+      samples_per_epoch: 500
+    - name: irs
+      enabled: false
+      root: ${paths.irs}
+      samples_per_epoch: 500
+  val_datasets: []

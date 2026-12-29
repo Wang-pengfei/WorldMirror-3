@@ -1,0 +1,83 @@
+# Supervised model settings. Dataset recipes are composed by wm_common.
+# Shares `model.yaml` directly with inference (`pipeline.py`) so model config keys
+# and checkpoint state_dict names are 100% identical across training and inference.
+defaults:
+  - model
+  - _self_
+
+network: worldmirror3
+acceleration:
+  backend: auto
+
+seed: 42
+output_dir: outputs/worldmirror3_train
+
+# The same scene is shared by SP × CP ranks; other groups see different scenes.
+parallel:
+  sp_size: 1                          # Ulysses; must divide model.num_heads
+  cp_size: 1                          # Context parallelism
+  cp_backend: torch                   # torch | magi (optional CUDA extension)
+  magi_chunk_size: 512
+
+# Optional training-only gradient checkpointing overrides on top of model.yaml
+model:
+  patch_encoder_gradient_checkpoint: true
+  gradient_checkpoint: true
+  serial_gradient_checkpoint: true
+
+train:
+  pretrained: null                   # Optional: hf (pinned FP32 release) or local .ckpt / .safetensors
+  resume: null                       # Optional Lightning checkpoint to resume
+  cond_sampling_probs: [0.3, 0.0, 0.3]  # [pose, depth, intrinsics] prior drop-in probs
+  serial_replace_switch_step: 0       # Sparse from step 0; optionally warm up with dense inter-frame attention
+  save_every_n_steps: 2500
+  save_weights_only: false
+
+loss:
+  cam_weight: 5.0
+  depth_weight: 1.0
+  aux_depth_weight: 0.5
+  aux_depth_layers: [16, 20]
+  extra_cam_weight: 1.0
+  enable_rel_pose: false
+  weight_rel_trans: 10.0
+  weight_rel_rot: 0.1
+  depth2normal_loss: true
+  depth2pcd_enabled: true
+
+optimizer:
+  lr: 1.0e-5
+  pretrained_lr: 5.0e-6
+  head_lr: 1.0e-5
+  weight_decay: 0.02
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  fused: true
+  max_grad_norm: 0.5
+
+scheduler:
+  max_steps: ${trainer.max_steps}
+  warmup_steps: 5000
+  eta_min_ratio: 0.1
+
+strategy:
+  type: ddp                          # auto | ddp | fsdp
+  find_unused_parameters: true
+  sharding_strategy: FULL_SHARD      # FULL_SHARD | HYBRID_SHARD
+
+trainer:
+  deterministic: null
+  accumulate_grad_batches: 1
+  accelerator: gpu
+  devices: 8
+  num_nodes: 1
+  precision: bf16-mixed
+  max_steps: 150000
+  log_every_n_steps: 10
+  num_sanity_val_steps: 0
+  enable_progress_bar: true
+
+hydra:
+  run:
+    dir: ${output_dir}
+  output_subdir: hydra

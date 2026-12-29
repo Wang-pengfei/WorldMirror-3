@@ -1,0 +1,4 @@
+# Linux x86_64, CPython 3.11, PyTorch 2.7.1+cu126, C++11 ABI.
+# Build the pinned upstream sources in the active PyTorch environment.
+flash-attn-3 @ git+https://github.com/Dao-AILab/flash-attention.git@68bd095cdd338c5171bccb9c200529f3620b85c9#subdirectory=hopper
+magi-attention @ git+https://github.com/SandAI-org/MagiAttention.git@4d12163530deb99c8bf2dae4318ecdf2348df866

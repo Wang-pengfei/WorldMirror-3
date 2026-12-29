@@ -1,0 +1,9 @@
+# Keep the native WM3 dataset mixture and training defaults.
+defaults:
+  - train
+  - paths
+  - data_public_h5
+  - _self_
+
+hydra:
+  searchpath: [pkg://worldmirror3.configs]

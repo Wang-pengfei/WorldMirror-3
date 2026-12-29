@@ -1,0 +1,46 @@
+# Sampling plan for public RGB-D data.
+plan:
+  steps: 100000
+  seed: 42
+  replicas: 1
+data:
+  datasets:
+    adt: 320988
+    ase: 813933
+    bedlam: 2646
+    behavior1k: 240741
+    blendedmvs: 143739
+    card: 157848
+    dsec: 94356
+    gauuscene: 9700
+    gtasfm: 318342
+    kitti360: 1200176
+    matrixcity: 259259
+    midair: 731922
+    mill19: 80247
+    mvs_synth: 10582
+    omnigame: 247796
+    pandaset: 126984
+    scannet: 163139
+    scannetpp_dslr_iphone: 34392
+    scannetpp_dslr: 32628
+    scenenet: 163139
+    tartanair: 632275
+    tartanair_v2: 765432
+    tartanground: 753968
+    uavscenes: 55556
+    urbanscene3d: 14109
+    vkitti2: 12346
+    waymo_v2: 448854
+    xperience: 66138
+    holo360d: 89065
+    panocarla: 97884
+  sampler:
+    frames: [64, 320]
+    pixels: [131072, 262144]
+    max_tokens_per_dp: 327680
+    # Independent safety limit until your hardware is profiled. Set null to use tokens alone.
+    max_batch_frames: 320
+    min_crop_retention: 0.90
+    max_repeat_fraction: 0.10
+    matrixcity_max_repeat_fraction: 0.90

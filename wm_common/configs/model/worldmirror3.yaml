@@ -1,0 +1,9 @@
+# @package _global_
+defaults:
+  - /train
+  - _self_
+network: worldmirror3
+train:
+  cond_sampling_probs: [0.0, 0.0, 0.0]
+optimizer:
+  lr_scale: 1.0

@@ -1,0 +1,18 @@
+# Ordered clips from a prepared temporal plan.
+defaults:
+  - base
+  - override model: delta3r
+  - _self_
+
+data:
+  packed_run: runs/video
+
+trainer:
+  devices: 2
+  max_steps: 100000
+
+scheduler:
+  max_steps: 100000
+
+hydra:
+  searchpath: [pkg://worldmirror3.configs]

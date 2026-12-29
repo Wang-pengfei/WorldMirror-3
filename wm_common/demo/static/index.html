@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} · {{subtitle}}</title>
+<link rel="preload" href="three.min.js" as="script">
+<link rel="icon" href="{{logo}}"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img width="32" height="32" src="{{logo}}" alt=""><strong>{{title}}</strong>
+  <span class="subtitle">{{subtitle}}</span>
+  <nav><span class="badge">Local</span><a href="{{project}}" target="_blank" rel="noopener">Project ↗</a><a href="https://arxiv.org/abs/{{paper}}" target="_blank" rel="noopener">Paper ↗</a></nav>
+</header>
+<main>
+<aside>
+  <section>
+    <div class="row"><h2>Input</h2><button id="clear" hidden>Clear</button></div>
+    <div id="preview">
+      <div id="drop">
+        <i data-icon="upload"></i><b>Drop a video, images or a folder</b>
+        <div class="row">
+          <button id="videoPick"><i data-icon="film"></i>Video</button>
+          <div class="imagePicker" role="group" aria-label="Images">
+            <button id="photoPick">Images</button>
+            <button id="folderPick" aria-label="Choose image folder" title="Choose image folder"><i data-icon="folder"></i></button>
+          </div>
+        </div>
+      </div>
+      <video preload="metadata" id="source" muted controls playsinline hidden></video>
+      <img hidden id="still" alt="Input frame">
+      <input type="file" id="videoFile" accept=".mp4,.webm,.mov,.avi,.gif" hidden>
+      <input type="file" id="photoFile" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp" multiple hidden>
+      <input type="file" id="folder" webkitdirectory multiple hidden>
+    </div>
+    <div id="sourceName" hidden></div>
+    <button id="sample" hidden>Preview video frames</button>
+    <img id="samples" alt="Sampled video frames" hidden>
+    <div class="row examples"><b>Examples</b><small id="hover">6 scenes</small></div>
+    <div id="thumbs"></div>
+  </section>
+  <section>
+    <div class="row"><h2>Reconstruction</h2><label id="sampling">Sample rate
+      <select id="sampleFps" aria-label="Video sampling rate"><option value="1">1 FPS</option><option value="2">2 FPS</option><option value="4">4 FPS</option><option value="6">6 FPS</option><option value="8" selected>8 FPS</option><option value="10">10 FPS</option><option value="12">12 FPS</option><option value="15">15 FPS</option><option value="16">16 FPS</option><option value="20">20 FPS</option><option value="24">24 FPS</option><option value="30">30 FPS</option></select></label></div>
+    <div class="segment" id="modes"><button id="kv" aria-pressed="true">KV Streaming</button><button id="vo" aria-pressed="false">VO</button></div>
+    <div class="row" id="dimensions">
+      <label>Long edge <select id="resolution"><option>384</option><option selected>512</option><option>640</option><option>768</option></select></label>
+      <label>Max frames <input id="maxFrames" type="number" min="1" max="400" value="400"></label>
+    </div>
+    <p id="hint">Build the scene frame by frame.</p>
+    <button class="primary" id="load" disabled><i data-icon="box"></i><span>Run reconstruction</span></button>
+    <div id="exports" role="group" aria-label="Downloads" hidden>
+      <a id="results" download><i data-icon="download" aria-hidden="true"></i>Download reconstruction <small>ZIP</small></a>
+      <a id="ply" download title="All frames with the current filters, identical to the PLY in the ZIP">Point cloud <small>PLY</small></a>
+      <a id="npz" download>Cameras <small>NPZ</small></a>
+    </div>
+    <progress id="progress" hidden></progress>
+    <div class="run-info">
+      <div id="message" role="status">{{limits}}</div>
+      <div id="exportCount"></div>
+      <div id="timing" hidden></div>
+      <div id="expiry"></div>
+    </div>
+  </section>
+  <section id="appearance">
+    <div class="row"><h2>Visualization</h2><button id="defaults" title="Restore display defaults">Reset</button></div>
+    <div class="row checks">
+      <label id="visibilityLabel" title="Remove points that contradict depth in other views. Requires at least five frames."><input id="visibility" type="checkbox">Multi-view filter</label>
+      <label><input id="distance" type="checkbox">Distance color</label>
+    </div>
+    <small id="maskNote" role="status" hidden></small>
+    <div class="filter">
+      <label for="confidence" title="Hide the lowest-confidence points in each frame">Confidence filter</label>
+      <button id="auto" title="Restore the threshold estimated from scene depth and confidence" disabled aria-pressed="true">Auto</button>
+      <output id="pct">20%</output>
+      <input id="confidence" aria-label="Confidence filter" type="range" min="0" max="99" value="20">
+    </div>
+    <div class="row checks" id="pointFilters">
+      <label title="Hide points classified as sky"><input type="checkbox" id="skyFilter" checked>Sky filter</label>
+      <label title="Hide points at depth discontinuities"><input type="checkbox" id="edgeFilter" checked>Edge filter</label>
+    </div>
+    <label>Edge threshold <output id="edgeValue">3%</output><input id="threshold" type="range" min="0.5" max="15" step="0.5" value="3"></label>
+    <label>Point size <output id="px">2.0 px</output><input id="size" type="range" min=".5" max="6" step=".25" value="2"></label>
+    <div class="row checks"><label><input type="checkbox" id="trajectory" checked>Trajectory</label><label><input type="checkbox" id="cameras" checked>Cameras</label></div>
+    <div class="lens">
+      <label>Frustum size <output id="scaleValue">1×</output><input id="scale" type="range" min=".25" max="5" step=".25" value="1"></label>
+      <label title="Camera trajectory and frustum outlines">Line width <output id="widthValue">2 px</output><input id="wire" type="range" min=".5" max="6" step=".5" value="2"></label>
+    </div>
+  </section>
+</aside>
+<article id="work">
+  <div id="stage">
+    <div class="topbar">
+      <span id="status"><span class="dot"></span><span id="title">3D viewport</span></span>
+      <div class="tools">
+        <button id="home" title="Fit scene" aria-label="Fit scene" disabled><i data-icon="focus"></i></button>
+        <button id="top" title="Top view" aria-label="Top view" disabled><i data-icon="top"></i></button>
+        <button id="bg" title="Switch background" aria-label="Switch background"><i data-icon="theme"></i></button>
+        <button id="snapshot" title="Save PNG" aria-label="Save PNG" disabled><i data-icon="camera"></i></button>
+        <button id="expand" title="Toggle fullscreen" aria-label="Toggle fullscreen"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div id="empty">
+      <svg class="mark" viewBox="0 0 136 112" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M68 10 104 30 104 72 68 93 32 72 32 30Z" fill="currentColor" fill-opacity=".035"/>
+        <path d="M32 30 68 51 104 30M68 51V93"/>
+        <path d="M68 10V51M32 72 68 51 104 72" stroke-dasharray="3 5" opacity=".55"/>
+        <path d="M32 48C-17 78 32 92 96 63S120 25 104 29" stroke="var(--accent)" opacity=".8"/>
+        <g fill="var(--accent)" stroke="none"><circle cx="23" cy="77" r="3.6"/><circle cx="86" cy="67.5" r="3"/><circle cx="119" cy="49.5" r="2.5"/></g>
+      </svg>
+      <h1 id="headline">No scene loaded</h1>
+      <p id="prompt">Choose an example or add your own footage to begin.</p>
+    </div>
+    <details id="matrices" hidden><summary>Camera parameters</summary><pre id="params"></pre></details>
+    <div id="metrics" hidden></div>
+    <small id="tips">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</small>
+  </div>
+  <div id="playbar">
+    <button id="play" disabled title="Play or pause"><i data-icon="play"></i></button>
+    <input type="range" id="frame" aria-label="Frame" value="0" min="0" max="1" disabled>
+    <output id="counter">0 / 0</output>
+    <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <select id="display" aria-label="Visible frames"><option value="all">Full scene</option><option value="past">Cumulative</option><option value="one">Current frame</option></select>
+    <button id="diagnostics" disabled aria-expanded="false"><i data-icon="panels"></i>Diagnostics</button>
+  </div>
+  <div id="strip" hidden><figure><figcaption>RGB</figcaption><canvas></canvas></figure><figure><figcaption>Depth</figcaption><canvas></canvas></figure><figure><figcaption>Confidence</figcaption><canvas></canvas></figure></div>
+</article>
+</main>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="viewer.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,5 @@
+defaults:
+  - base
+  - _self_
+hydra:
+  searchpath: [pkg://worldmirror3.configs]

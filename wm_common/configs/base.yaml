@@ -1,0 +1,41 @@
+defaults:
+  - model: worldmirror3
+  - _self_
+
+seed: 42
+output_dir: ${data.packed_run}/${network}
+data:
+  mode: packed_plan
+  packed_run: runs/train
+  num_workers: 2
+train:
+  pretrained: hf
+  resume: null
+  save_every_n_steps: 1000
+  save_weights_only: false
+acceleration:
+  backend: auto
+parallel:
+  sp_size: 1
+  cp_size: 1
+  cp_backend: auto
+  magi_chunk_size: 512
+strategy:
+  type: auto
+  find_unused_parameters: true
+  sharding_strategy: FULL_SHARD
+trainer:
+  deterministic: null
+  devices: 1
+  accelerator: gpu
+  num_nodes: 1
+  max_steps: 100000
+  accumulate_grad_batches: 1
+  log_every_n_steps: 1
+  enable_progress_bar: true
+scheduler:
+  max_steps: 100000
+hydra:
+  run:
+    dir: ${output_dir}
+  output_subdir: hydra

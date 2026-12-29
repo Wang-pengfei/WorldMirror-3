@@ -1,23 +1,28 @@
-# Keep only the README and the files it embeds.
-*
-!/.gitignore
-!/README.md
+# Python and packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.github/
+build/
+dist/
+AGENTS.md
 
-!/assets/
-!/assets/brand/
-!/assets/brand/institutions.png
-!/assets/brand/worldmirror3.svg
-!/assets/brand/delta3r.svg
+# Training, evaluation and inference
+checkpoints/
+outputs/
+runs/
+references/
+eval_data
+*.h5.tmp*
 
-!/assets/buttons/
-!/assets/buttons/worldmirror3-project.svg
-!/assets/buttons/worldmirror3-paper.svg
-!/assets/buttons/worldmirror3-model.svg
-!/assets/buttons/delta3r-project.svg
-!/assets/buttons/delta3r-paper.svg
-!/assets/buttons/delta3r-model.svg
-
-!/assets/worldmirror3.svg
-!/assets/delta3r.svg
-!/assets/worldmirror3-radar.svg
-!/assets/delta3r-radar.svg
+# Local development files
+.private-history/
+/licenses/
+assets/Delta3R-F20-Cover-B.mp4
+delta3r/tests/
+worldmirror3/tests/
+tests
+docs/roadmap-zh.md

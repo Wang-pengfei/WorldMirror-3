@@ -1,0 +1,21 @@
+# Sampling plan for public RGB-D data.
+plan:
+  steps: 100000
+  seed: 42
+  replicas: 1
+data:
+  datasets:
+    ase: 813933
+    kitti360: 1200176
+    midair: 731922
+    tartanair: 632275
+    tartanair_v2: 765432
+    tartanground: 753968
+  sampler:
+    frames: [64, 320]
+    pixels: [131072, 262144]
+    max_tokens_per_dp: 327680
+    # Independent safety limit until your hardware is profiled. Set null to use tokens alone.
+    max_batch_frames: 320
+    min_crop_retention: 0.90
+    max_repeat_fraction: 0.10

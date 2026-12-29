@@ -1,0 +1,59 @@
+# Sampling plan for public RGB-D data.
+plan:
+  steps: 107500
+  seed: 42
+  replicas: 2
+data:
+  datasets:
+    a2d2: 119087
+    adt: 220227
+    ase: 426999
+    bedlam: 35666
+    behavior1k: 126972
+    blendedmvs: 77885
+    card: 127565
+    co3d: 234724
+    ddad: 37192
+    dl3dv: 178771
+    dsec: 48044
+    gauuscene: 13285
+    gtasfm: 369011
+    hypersim: 363755
+    kitscenes: 305089
+    kitti360: 920304
+    mapfree: 156559
+    matrixcity: 373284
+    midair: 399192
+    mill19: 25662
+    mvs_synth: 426999
+    omnigame: 414283
+    pandaset: 189283
+    pointodyssey: 26341
+    scannet: 102725
+    scannetpp_dslr_iphone: 130108
+    scannetpp_dslr: 152320
+    scenenet: 110355
+    spring: 39566
+    tartanair: 307607
+    tartanair_v2: 379609
+    tartanground: 444209
+    uavscenes: 39227
+    urbanscene3d: 14048
+    vkitti2: 413096
+    waymo_v2: 277111
+    wildrgbd: 234723
+    droid: 152404
+    xperience: 43617
+    holo360d: 47280
+    panocarla: 63184
+    rawmantic: 189664
+  sampler:
+    frames: [64, 320]
+    pixels: [131072, 262144]
+    max_tokens_per_dp: 327680
+    # Independent safety limit until your hardware is profiled. Set null to use tokens alone.
+    max_batch_frames: 320
+    min_crop_retention: 0.90
+    max_repeat_fraction: 0.10
+    # A4 paths can revisit intersections and grid points without padding.
+    matrixcity_max_repeat_fraction: 0.90

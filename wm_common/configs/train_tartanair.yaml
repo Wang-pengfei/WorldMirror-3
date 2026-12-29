@@ -1,0 +1,17 @@
+defaults:
+  - base
+  - optional tartanair: ${model}
+  - _self_
+
+data:
+  packed_run: runs/tartan
+train:
+  save_every_n_steps: 60
+trainer:
+  max_steps: 60
+optimizer:
+  lr_scale: 0.1
+scheduler:
+  max_steps: 200
+hydra:
+  searchpath: [pkg://worldmirror3.configs]

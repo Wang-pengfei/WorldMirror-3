@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delta3r"
+version = "0.1.0"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+description = "WorldMirror 3 and Delta3R for multiview and streaming reconstruction"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.7.1+cu126",
+    "torchvision==0.22.1+cu126",
+    "numpy==1.26.4",
+    "Pillow==11.3.0",
+    "scipy==1.13.0",
+    "huggingface-hub==1.33.0",
+    "safetensors>=0.5,<0.6",
+    "pypose==0.9.5",
+    "opencv-python-headless==4.11.0.86",
+    "PyYAML>=6,<7",
+    "onnxruntime-gpu==1.22.0",
+    "fastapi>=0.116.1",
+    "uvicorn>=0.35.0",
+    "python-multipart>=0.0.20",
+    "starlette",
+]
+
+[project.optional-dependencies]
+glb = ["trimesh==4.7.1"]
+train = [
+    "h5py>=3.11,<4",
+    "hdf5plugin>=5,<8",
+    "lightning>=2.4,<3",
+    "hydra-core>=1.3,<2",
+    "omegaconf>=2.3,<3",
+    "tqdm>=4.66",
+    "av>=14,<16",
+    "pyarrow>=18,<24",
+]
+eval = ["open3d-cpu==0.18.0", "evo==1.38.1"]
+train-extras = [
+    "delta3r[train]",
+    "OpenEXR>=3.3,<4",
+    "pycolmap==3.10.0",
+    "projectaria-tools==1.7.1",
+    "protobuf>=5,<7",
+]
+all = ["delta3r[eval,train-extras,glb]"]
+test = ["delta3r[all]", "plyfile==1.1.3", "httpx>=0.28", "pytest==8.4.2"]
+
+# Keep existing installation commands working.
+wm3 = []
+delta3r = []
+common = []
+wm3-train = ["delta3r[train]"]
+train-data = ["delta3r[train]"]
+train-demo = ["delta3r[train]"]
+
+[tool.setuptools.packages.find]
+include = ["wm_common*", "delta3r*", "worldmirror3*", "examples"]
+exclude = ["worldmirror3.checkpoints*", "worldmirror3.outputs*", "worldmirror3.tests*", "delta3r.tests*", "outputs", "assets", "build", "checkpoints", "audit_*"]
+
+[tool.setuptools.package-data]
+examples = ["License.txt", "videos/CREDITS.md", "realistic/*/*", "stylistic/*/*", "videos/previews/*.mp4", "videos/previews/*.jpg"]
+worldmirror3 = ["configs/*.yaml", "datasets/common/kitscenes_splits/*.txt"]
+wm_common = ["configs/*.yaml", "configs/model/*.yaml", "configs/tartanair/*.yaml", "configs/data/*.yaml", "configs/data/*.sha256"]
+"wm_common.demo" = ["static/*", "static/vendor/*"]
+"wm_common.evaluation" = ["data/eval/spatialbench_scene_indices/*.json", "data/eval/sevenscenes_invalid.npz"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

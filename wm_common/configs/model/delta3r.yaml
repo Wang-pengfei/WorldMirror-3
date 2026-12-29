@@ -1,0 +1,72 @@
+# @package _global_
+network: delta3r
+model:
+  num_heads: 16
+loss:
+  camera_weight: 5.0
+  depth_weight: 1.0
+  aux_depth_weight: 0.5
+  shared_point_scale:
+    align_resolution: 4096
+    point_space: world
+    camera_param_convention: w2c
+  camera:
+    convention: w2c
+    extra_cam_weight: 1.0
+    abs_trans_loss_type: l1
+    abs_trans_cap_mode: none
+    enable_rel_pose: true
+    rel_pose_window_size: 64
+    rel_pose_pair_direction: forward
+    rel_pose_gap_gamma: 0.5
+    rel_pose_adjacent_weight: auto
+    weight_rel_trans: 10.0
+    weight_rel_rot: 0.1
+    huber_delta: 0.1
+    rel_pose_scale_mode: none
+    rel_pose_scale_min: 0.1
+    rel_pose_scale_max: 10.0
+    rel_pose_min_baseline: 0.001
+  depth:
+    gamma: 1.0
+    alpha: 0.2
+    gradient_loss_fn: grad
+    valid_range: 0.98
+    loss_type: L2
+    depth2normal_loss: true
+    depth2normal_weight: 1.0
+    depth2pcd_predpose_preddepth_enabled: true
+    depth2pcd_predpose_preddepth_weight: 1.0
+    enable_pgm_loss: true
+    pgm_gradient_checkpoint: false
+    pgm_loss_weight: 1.0
+    camera_param_convention: w2c
+    ignore_datasets:
+    - mill19
+    - gauuscene
+    - uavscenes
+    - xperience
+  auxiliary:
+    gamma: 1.0
+    alpha: 0.2
+    gradient_loss_fn: grad
+    valid_range: 0.98
+    loss_type: L2
+    depth2normal_loss: false
+    depth2pcd_predpose_preddepth_enabled: true
+    depth2pcd_predpose_preddepth_weight: 1.0
+    enable_pgm_loss: true
+    pgm_gradient_checkpoint: false
+    pgm_loss_weight: 1.0
+    camera_param_convention: w2c
+    ignore_datasets:
+    - mill19
+    - gauuscene
+    - uavscenes
+    - xperience
+optimizer:
+  lr_scale: 1.0
+  initial_lrs: [4.0e-7, 4.0e-6, 4.0e-6, 8.0e-6]
+  max_grad_norm: 0.5
+trainer:
+  precision: 32-true

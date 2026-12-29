@@ -1,0 +1,69 @@
+# Multi-view training with native H5 datasets.
+defaults:
+  - train
+  - paths
+  - data_public_h5
+  - data@data.weights: multiview
+  - _self_
+
+output_dir: outputs/worldmirror3_multiview
+train:
+  pretrained: hf
+
+trainer:
+  max_steps: 50000
+
+optimizer:
+  pretrained_lr: 4.0e-7
+  lr: 2.0e-6
+  head_lr: 2.0e-6
+
+scheduler:
+  max_steps: 50000
+
+loss:
+  enable_rel_pose: true
+  depth_ignore_datasets: [mill19, gauuscene, uavscenes, xperience]
+  depth2normal_ignore_datasets:
+    - A2D2
+    - BlendedMVS
+    - CARD
+    - Co3d_v2
+    - DDAD
+    - dl3dv
+    - DSEC
+    - gauuscene
+    - habitat
+    - KITScenes
+    - KITTI360
+    - MapFree
+    - MegaDepth
+    - megadepth_x
+    - mill19
+    - mp3d
+    - PandaSet
+    - ScanNet
+    - ScanNet++
+    - taskonomy
+    - uavscenes
+    - urbanscene3d
+    - WaymoV2
+    - WildRGBD
+    - droid
+    - xperience
+    - holo360d
+
+data:
+  single_view_train_datasets: []
+  defaults:
+    use_enhanced_labels: false
+    # Index scenes at the shortest supported length, independent of the runtime cap.
+    init_num_views: ${data.sampler.min_view_size}
+  sampler:
+    min_view_size: 24
+    max_img_tokens: 50000
+    num_pixels_range: [65536, 500000]
+    allview_p: 1.0
+
+hydra:
+  searchpath: [pkg://worldmirror3.configs]

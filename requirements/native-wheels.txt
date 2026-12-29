@@ -1,0 +1,7 @@
+# Wheels built from requirements/native-sources.txt for the Delta3R CUDA environment.
+./build/native-wheels/torch2.7.1-cu126-cxx11abi1-sm90/flash_attn_3-3.0.1-cp310-abi3-linux_x86_64.whl
+./build/native-wheels/torch2.7.1-cu126-cxx11abi1-sm90/magi_attention-1.0.5-cp311-cp311-linux_x86_64.whl
+nvidia-nvshmem-cu12==3.4.5
+# MagiAttention imports debugpy at module load and uses Ninja for JIT.
+debugpy==1.8.23
+ninja>=1.11
