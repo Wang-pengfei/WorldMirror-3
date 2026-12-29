@@ -2,7 +2,8 @@
 
 <p align="center"><img src="assets/brand/institutions.png" width="600" align="middle" alt="Tencent Hunyuan, Institute of Automation, Chinese Academy of Sciences, The Hong Kong Polytechnic University, Peking University"></p>
 
-<table width="100%">
+<div align="center">
+<table>
   <tr>
     <td width="50%" align="center">
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/brand/worldmirror3-title.svg" width="184" align="middle" alt="WorldMirror 3"></a><br>
@@ -16,6 +17,7 @@
     </td>
   </tr>
 </table>
+</div>
 
 <p align="center"><img src="assets/teaser.webp" width="100%" align="middle" alt="Delta3R reconstructs an outdoor-to-indoor path, a long route, a multi-story building and a synthetic street scene"></p>
 

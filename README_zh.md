@@ -2,7 +2,8 @@
 
 <p align="center"><img src="assets/brand/institutions.png" width="600" align="middle" alt="腾讯混元、中国科学院自动化研究所、香港理工大学、北京大学"></p>
 
-<table width="100%">
+<div align="center">
+<table>
   <tr>
     <td width="50%" align="center">
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/brand/worldmirror3-title.svg" width="184" align="middle" alt="WorldMirror 3"></a><br>
@@ -16,6 +17,7 @@
     </td>
   </tr>
 </table>
+</div>
 
 <p align="center"><img src="assets/teaser.webp" width="100%" align="middle" alt="Delta3R 三维重建演示，涵盖室外到室内穿行、长程路线、跨楼层穿行和合成街景"></p>
 
