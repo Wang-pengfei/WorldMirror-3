@@ -5,12 +5,12 @@
 <div align="center">
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="800" align="center">
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/brand/worldmirror3-title.svg" width="184" align="middle" alt="WorldMirror 3"></a><br>
       Unordered photo input<br>
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/">Project</a> &ensp; <a href="https://arxiv.org/abs/2612.30758">Paper</a> &ensp; <a href="https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3">Weights</a>
     </td>
-    <td width="50%" align="center">
+    <td width="800" align="center">
       <a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/brand/delta3r-title.svg" width="184" align="middle" alt="Delta3R"></a><br>
       Streaming video input<br>
       <a href="https://dekuliutesla.github.io/delta3r.github.io/">Project</a> &ensp; <a href="https://arxiv.org/abs/2612.31363">Paper</a> &ensp; <a href="https://huggingface.co/TeslaYang123/Delta3R">Weights</a>
