@@ -8,12 +8,12 @@
     <td width="800" align="center">
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/brand/worldmirror3-title.svg" width="184" align="middle" alt="WorldMirror 3"></a><br>
       无序照片输入<br>
-      <a href="https://wang-pengfei.github.io/WorldMirror3_page/">项目页</a> &ensp; <a href="https://arxiv.org/abs/2612.30758">论文</a> &ensp; <a href="https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3">权重</a>
+      <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/buttons/project.svg" alt="项目页" align="middle"></a> <a href="https://arxiv.org/abs/2612.30758"><img src="assets/buttons/paper.svg" alt="论文" align="middle"></a> <a href="https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3"><img src="assets/buttons/model.svg" alt="权重" align="middle"></a>
     </td>
     <td width="800" align="center">
       <a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/brand/delta3r-title.svg" width="184" align="middle" alt="Delta3R"></a><br>
       流式视频输入<br>
-      <a href="https://dekuliutesla.github.io/delta3r.github.io/">项目页</a> &ensp; <a href="https://arxiv.org/abs/2612.31363">论文</a> &ensp; <a href="https://huggingface.co/TeslaYang123/Delta3R">权重</a>
+      <a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/buttons/project.svg" alt="项目页" align="middle"></a> <a href="https://arxiv.org/abs/2612.31363"><img src="assets/buttons/paper.svg" alt="论文" align="middle"></a> <a href="https://huggingface.co/TeslaYang123/Delta3R"><img src="assets/buttons/model.svg" alt="权重" align="middle"></a>
     </td>
   </tr>
 </table>
@@ -334,3 +334,9 @@ python -m wm_common.evaluate --model delta3r --spatialbench "$SPATIALBENCH_ROOT"
 ## 📄 许可
 
 本项目采用 [Apache License 2.0](LICENSE) 发布。
+
+## 🙏 致谢
+
+感谢 [HunyuanWorld 1.0](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0)、[HY-World 2.0](https://github.com/Tencent-Hunyuan/HY-World-2.0)、[HY-World 3.0](https://3d-models.hunyuan.tencent.com/world/) 和 [WorldMirror](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) 团队在三维世界生成与重建方面的工作。
+
+感谢 [VGGT](https://github.com/facebookresearch/vggt)、[VGGT-Ω](https://github.com/facebookresearch/vggt-omega) 和 [DINOv3](https://github.com/facebookresearch/dinov3) 的作者分享研究成果与代码。我们的尺度归一化（scale-norm）方法和 Oxford Spires 数据预处理脚本均改编自 [LingBot-Map](https://github.com/Robbyant/LingBot-Map)。损失函数的设计受到 [ABot-Recon](https://github.com/amap-cvlab/ABot-Recon) 的启发。

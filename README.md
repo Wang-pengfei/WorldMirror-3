@@ -8,12 +8,12 @@
     <td width="800" align="center">
       <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/brand/worldmirror3-title.svg" width="184" align="middle" alt="WorldMirror 3"></a><br>
       Unordered photo input<br>
-      <a href="https://wang-pengfei.github.io/WorldMirror3_page/">Project</a> &ensp; <a href="https://arxiv.org/abs/2612.30758">Paper</a> &ensp; <a href="https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3">Weights</a>
+      <a href="https://wang-pengfei.github.io/WorldMirror3_page/"><img src="assets/buttons/project.svg" alt="Project" align="middle"></a> <a href="https://arxiv.org/abs/2612.30758"><img src="assets/buttons/paper.svg" alt="Paper" align="middle"></a> <a href="https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3"><img src="assets/buttons/model.svg" alt="Weights" align="middle"></a>
     </td>
     <td width="800" align="center">
       <a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/brand/delta3r-title.svg" width="184" align="middle" alt="Delta3R"></a><br>
       Streaming video input<br>
-      <a href="https://dekuliutesla.github.io/delta3r.github.io/">Project</a> &ensp; <a href="https://arxiv.org/abs/2612.31363">Paper</a> &ensp; <a href="https://huggingface.co/TeslaYang123/Delta3R">Weights</a>
+      <a href="https://dekuliutesla.github.io/delta3r.github.io/"><img src="assets/buttons/project.svg" alt="Project" align="middle"></a> <a href="https://arxiv.org/abs/2612.31363"><img src="assets/buttons/paper.svg" alt="Paper" align="middle"></a> <a href="https://huggingface.co/TeslaYang123/Delta3R"><img src="assets/buttons/model.svg" alt="Weights" align="middle"></a>
     </td>
   </tr>
 </table>
@@ -334,3 +334,9 @@ If you use WorldMirror 3 or Delta3R in your research, please cite the correspond
 ## 📄 License
 
 This project is released under the [Apache License 2.0](LICENSE).
+
+## 🙏 Acknowledgements
+
+We thank the teams behind [HunyuanWorld 1.0](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0), [HY-World 2.0](https://github.com/Tencent-Hunyuan/HY-World-2.0), [HY-World 3.0](https://3d-models.hunyuan.tencent.com/world/), and [WorldMirror](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) for their work on 3D world generation and reconstruction.
+
+We also thank the authors of [VGGT](https://github.com/facebookresearch/vggt), [VGGT-Ω](https://github.com/facebookresearch/vggt-omega), and [DINOv3](https://github.com/facebookresearch/dinov3) for sharing their research and code. We adapted our scale normalization (scale-norm) and Oxford Spires preprocessing script from [LingBot-Map](https://github.com/Robbyant/LingBot-Map). [ABot-Recon](https://github.com/amap-cvlab/ABot-Recon) inspired the design of our loss functions.
