@@ -212,11 +212,13 @@ def studio(backend, *, preload=False):
         key = secrets.token_hex(16)
         job = jobs[key] = Job(app.state.tmp / key, info={"stage": "queued", "done": 0})
         try:
+            # Cached examples also need a private workspace for masks and downloads.
+            job.root.mkdir()
             if example:
                 paths = backend.example_paths(example, options)
             else:
                 inputs = job.root / "inputs"
-                inputs.mkdir(parents=True)
+                inputs.mkdir()
                 paths = []
                 for i, upload in enumerate(files):
                     path = inputs / f"{i:06d}{suffixes[i]}"
