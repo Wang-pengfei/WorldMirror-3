@@ -227,7 +227,7 @@ class WorldMirrorDataModule(LightningDataModule):
 
         if self.mode == "h5":
             from wm_common.data.native import build_mixture
-            from worldmirror3.datasets.loaders import build_dataset
+            from wm_common.data.loaders import build_dataset
 
             if stage in (None, "fit") and self.train_dataset is None:
                 entries = self.train_entries + self.single_entries

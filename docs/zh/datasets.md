@@ -95,7 +95,7 @@ python -m wm_common.datasets multiview omniobject3d --src_root data/raw/omniobje
 | Taskonomy 单栋建筑 H5 和 MoGe 法线 | 用 `taskonomy` 重新打包法线，用 `build_taskonomy_covis` 构建共视图 |
 | 需要补充共视图的已有场景 | 使用 `build_h5_streaming_covis` 或 `build_streaming_covis_sidecars` |
 
-MegaDepth-X 需要[已有的原生 H5](../../worldmirror3/datasets/loaders/megadepth_x_h5.py) 和配套共视文件，仓库未提供原始数据转换器。训练方法见[多视图配置](training.md#mixtures)。
+MegaDepth-X 需要[已有的原生 H5](../../wm_common/data/loaders/megadepth_x_h5.py) 和配套共视文件，仓库未提供原始数据转换器。训练方法见[多视图配置](training.md#mixtures)。
 
 </details>
 
@@ -155,7 +155,7 @@ python -m wm_common.datasets replay runs/demo/data runs/demo/config.yaml runs/de
 | [ddad](https://github.com/TRI-ML/packnet-sfm) | 场景 JSON、标定和扫描数据，使用 `--camera CAMERA_01` |
 | [pandaset](https://github.com/scaleapi/pandaset-devkit) | 一段行车记录的相机、激光雷达和标定数据 |
 | [card](https://huggingface.co/datasets/CARD-Data/CARD-Germany-Batch1) | 行驶序列中的 img/cam_1、agg_depth/cam_1 和轨迹 JSON |
-| [kitscenes](https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal) | 旧版 v1.0.1 场景、位姿与标定，配合 v1 API |
+| [kitscenes](https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal) | 旧版 v1.0.1 场景、位姿与标定。转换原始数据时需单独安装 KITScenes v1 Python SDK。 |
 | [waymo_v2](https://waymo.com/open/data/perception/) | camera_image/SEGMENT.parquet 及同段的 camera_calibration、lidar_calibration、lidar 和 lidar_pose |
 | [uavscenes](https://huggingface.co/datasets/sijieaaa/UAVScenes) | 同一区间的 CAM、LIDAR、sampleinfos_interpolated.json 和[标定文件](https://github.com/sijieaaa/UAVScenes/blob/main/calibration_results.py) |
 | [a2d2](https://a2d2-dataset.github.io/) | 正前方相机、激光雷达和标定，使用 `--estimate-poses` |

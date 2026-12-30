@@ -81,7 +81,7 @@ Match [paths.yaml](../../wm_common/configs/paths.yaml) to your folders. The exam
 DATA_ROOT="$PWD/data/native" python -m wm_common.train --config-name train_multiview 'data.include=[tartanair]'
 ```
 
-The preset uses eight GPUs, 50,000 updates and a 50,000-token budget per replica. For existing `train_h5` checkpoints, keep [that preset](../../wm_common/configs/train_h5.yaml) and its original layout.
+The preset uses eight GPUs, 50,000 updates and a 50,000-token budget per replica. For existing `train_h5` checkpoints, keep [that preset](../../wm_common/configs/train_h5.yaml) and its original layout. Full checkpoints preserve the original batch order. Starting from weights alone uses the updated sampler.
 
 </details>
 

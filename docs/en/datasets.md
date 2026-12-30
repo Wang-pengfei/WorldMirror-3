@@ -95,7 +95,7 @@ python -m wm_common.datasets multiview omniobject3d --src_root data/raw/omniobje
 | Taskonomy building H5 and MoGe normals | `taskonomy` repacks the normals. Use `build_taskonomy_covis` for the visibility graph. |
 | Existing scenes needing overlap graphs | `build_h5_streaming_covis` or `build_streaming_covis_sidecars` |
 
-MegaDepth-X requires [existing native H5](../../worldmirror3/datasets/loaders/megadepth_x_h5.py) and the corresponding overlap files. It has no raw converter here. For training, follow the [multi-view recipe](training.md#mixtures).
+MegaDepth-X requires [existing native H5](../../wm_common/data/loaders/megadepth_x_h5.py) and the corresponding overlap files. It has no raw converter here. For training, follow the [multi-view recipe](training.md#mixtures).
 
 </details>
 
@@ -155,7 +155,7 @@ Use the key in the first column with `convert`. Follow the provider’s access a
 | [ddad](https://github.com/TRI-ML/packnet-sfm) | Scene with JSON, calibration and scans, `--camera CAMERA_01` |
 | [pandaset](https://github.com/scaleapi/pandaset-devkit) | One drive with cameras, LiDAR and calibration |
 | [card](https://huggingface.co/datasets/CARD-Data/CARD-Germany-Batch1) | Drive with img/cam_1, agg_depth/cam_1 and trajectory JSON |
-| [kitscenes](https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal) | Legacy v1.0.1 scenario with poses and calibration, v1 API |
+| [kitscenes](https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal) | Legacy v1.0.1 scenario with poses and calibration. Install the KITScenes v1 Python SDK separately for raw conversion. |
 | [waymo_v2](https://waymo.com/open/data/perception/) | camera_image/SEGMENT.parquet plus camera_calibration, lidar_calibration, lidar and lidar_pose |
 | [uavscenes](https://huggingface.co/datasets/sijieaaa/UAVScenes) | CAM, LIDAR, sampleinfos_interpolated.json and [calibration](https://github.com/sijieaaa/UAVScenes/blob/main/calibration_results.py) |
 | [a2d2](https://a2d2-dataset.github.io/) | Front-center camera, LiDAR and calibration, `--estimate-poses` |

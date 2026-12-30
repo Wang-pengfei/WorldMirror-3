@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional, Sequence
 from torch.utils.data import DataLoader, Dataset, DistributedSampler
 
 from .batch import collate_views
-from .dynamic_sampler import TokenBasedDynamicBatchSampler
+from .sampler.dynamic import TokenBasedDynamicBatchSampler
 from .image import ImageAugmentation
 from .mixture import AddedDataset
 
@@ -74,16 +74,21 @@ class DynamicLoader(DataLoader):
     def state_dict(self):
         if self._resume is not None:
             return dict(self._resume)
-        return {"epoch": self.batch_sampler.epoch, "consumed": self._consumed}
+        return {"epoch": self.batch_sampler.epoch, "consumed": self._consumed,
+                "sequence_version": self.batch_sampler.sequence_version}
 
     def load_state_dict(self, state_dict):
         epoch, consumed = state_dict.get("epoch"), state_dict.get("consumed")
         if type(epoch) is not int or epoch < 0 or type(consumed) is not int or consumed < 0:
             raise ValueError("Invalid native H5 cursor or incompatible data mode")
+        version = state_dict.get("sequence_version", 1)
+        if type(version) is not int or version not in (1, 2):
+            raise ValueError(f"Unsupported H5 sampler sequence version: {version}")
         self.batch_sampler.set_epoch(epoch)
         if consumed > len(self.batch_sampler):
             raise ValueError("Native H5 cursor outside epoch")
-        self._resume = dict(state_dict)
+        self.batch_sampler.sequence_version = version
+        self._resume = dict(state_dict, sequence_version=version)
 
     def __iter__(self):
         state, self._resume = self._resume, None

@@ -64,8 +64,8 @@ exclude = ["worldmirror3.checkpoints*", "worldmirror3.outputs*", "worldmirror3.t
 
 [tool.setuptools.package-data]
 examples = ["License.txt", "videos/CREDITS.md", "realistic/*/*", "stylistic/*/*", "videos/previews/*.mp4", "videos/previews/*.jpg"]
-worldmirror3 = ["configs/*.yaml", "datasets/common/kitscenes_splits/*.txt"]
-wm_common = ["configs/*.yaml", "configs/model/*.yaml", "configs/tartanair/*.yaml", "configs/data/*.yaml", "configs/data/*.sha256"]
+worldmirror3 = ["configs/*.yaml"]
+wm_common = ["data/loaders/kitscenes_splits/*.txt", "configs/*.yaml", "configs/model/*.yaml", "configs/tartanair/*.yaml", "configs/data/*.yaml", "configs/data/*.sha256"]
 "wm_common.demo" = ["static/*", "static/vendor/*"]
 "wm_common.evaluation" = ["data/eval/spatialbench_scene_indices/*.json", "data/eval/sevenscenes_invalid.npz"]
 

@@ -3,7 +3,7 @@
 # Pack MegaDepth (highres) into per-(scene,subscene) HDF5 files (variable res).
 #
 # ONE H5 per "{scene}/{subscene}" sequence, mirroring
-# worldmirror3.datasets.loaders._base.megadepth.MegaDepth_Multi. MegaDepth uses a PRE-SAMPLED set
+# wm_common.data.loaders._base.megadepth.MegaDepth_Multi. MegaDepth uses a PRE-SAMPLED set
 # pool (megadepth_sets_{num_views}.npz / _64.npz): each row is
 # [scene_id, img_idx*num_views] with NO rng in _fetch_views. The H5 loader
 # SUBCLASSES the source so _load_data reads the SAME sets npz (copied into the H5

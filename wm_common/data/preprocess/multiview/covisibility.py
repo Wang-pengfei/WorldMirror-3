@@ -4,7 +4,7 @@ Reusable across ANY dataset whose per-scene frames share ONE world coordinate
 frame and carry (depth, intrinsics K, camera-to-world pose). Given N frames it
 produces a sparse overlap edge list ``[M, 3]`` with rows ``(i, j, score)`` in the
 SAME format the framework's overlap-graph loaders already consume (see
-``worldmirror3.datasets.loaders.mp3d_h5`` / ``train.mp3d``): i, j are LOCAL frame
+``wm_common.data.loaders.mp3d_h5`` / ``train.mp3d``): i, j are LOCAL frame
 indices (0..N-1) and score in (0, 1] is the pairwise co-visibility.
 
 Algorithm (depth reprojection; cf. MapAnything / the mp3d overlap.npy):

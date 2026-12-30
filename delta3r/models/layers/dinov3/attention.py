@@ -1,4 +1,3 @@
-import math
 import os
 from typing import Any, Dict, List, Optional, Tuple, Union
 import torch
@@ -400,9 +399,10 @@ class DinoV3LinearKMaskedBias(nn.Linear):
         o = self.out_features
         assert o % 3 == 0
         if self.bias is not None:
-            self.register_buffer(
-                "bias_mask", torch.full_like(self.bias, fill_value=math.nan)
-            )
+            # Frame blocks can be built without an encoder initializer or checkpoint.
+            mask = torch.ones_like(self.bias)
+            mask[o // 3 : 2 * o // 3].zero_()
+            self.register_buffer("bias_mask", mask)
 
     def forward(self, input: Tensor) -> Tensor:
         masked_bias = (

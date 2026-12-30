@@ -7,7 +7,7 @@ import torch
 from torch.utils.data import DistributedSampler
 
 from .batch import stack_clips
-from .dynamic_sampler import TokenBasedDynamicBatchSampler
+from .sampler.dynamic import TokenBasedDynamicBatchSampler
 from .plan import Slot, resolve_scenes
 from .reader import ClipDecoder
 from .scale import normalize_geometry

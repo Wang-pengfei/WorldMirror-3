@@ -14,6 +14,8 @@
 | GLB、训练、评测及[扩展数据读取器](datasets.md#inputs-by-source) | `python -m pip install -e ".[all]"` |
 | 全部依赖及测试 | `python -m pip install -e ".[test]"` |
 
+转换 [KITScenes 原始数据](datasets.md#inputs-by-source)还需单独安装 KITScenes v1 Python SDK。读取已转换的 H5 文件只需安装 train 扩展。
+
 <a id="choose-a-backend"></a>
 
 ## 可选的 Hopper 加速

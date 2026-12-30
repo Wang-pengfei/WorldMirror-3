@@ -14,6 +14,8 @@
 | GLB, training, evaluation and [extra readers](datasets.md#inputs-by-source) | `python -m pip install -e ".[all]"` |
 | All packages and tests | `python -m pip install -e ".[test]"` |
 
+Converting [raw KITScenes data](datasets.md#inputs-by-source) also requires the separately distributed KITScenes v1 Python SDK. You can read converted H5 files with the train extra alone.
+
 <a id="choose-a-backend"></a>
 
 ## Optional Hopper acceleration

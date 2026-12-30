@@ -81,7 +81,7 @@ torchrun --standalone --nproc-per-node=4 --module wm_common.train --config-name 
 DATA_ROOT="$PWD/data/native" python -m wm_common.train --config-name train_multiview 'data.include=[tartanair]'
 ```
 
-默认使用八卡，更新 50,000 步，每个副本的批次上限为 50,000 个 token。恢复已有 `train_h5` 检查点时，请沿用[该配置](../../wm_common/configs/train_h5.yaml)和原并行布局。
+默认使用八卡，更新 50,000 步，每个副本的批次上限为 50,000 个 token。恢复已有 `train_h5` 检查点时，请沿用[该配置](../../wm_common/configs/train_h5.yaml)和原并行布局。从完整检查点恢复会沿用原批次顺序。仅加载权重开始新训练时使用更新后的采样顺序。
 
 </details>
 

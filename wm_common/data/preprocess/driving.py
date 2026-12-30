@@ -123,9 +123,18 @@ def pandaset(root, limit, camera):
 
 
 def kitscenes(root, limit, camera):
-    from kitscenes.constants import CAMERA_NAMES, LIDAR_NAMES
-    from kitscenes.poses import load_ego_poses
-    from kitscenes.sensors import SensorDataLoader
+    try:
+        from kitscenes.constants import CAMERA_NAMES, LIDAR_NAMES
+        from kitscenes.poses import load_ego_poses
+        from kitscenes.sensors import SensorDataLoader
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"kitscenes", "kitscenes.constants", "kitscenes.poses", "kitscenes.sensors"}:
+            raise
+        raise ImportError(
+            "Raw KITScenes conversion requires the KITScenes v1 Python SDK, "
+            "installed separately from the all extra. See docs/en/datasets.md. "
+            "Reading converted H5 files does not require this SDK."
+        ) from exc
 
     camera = camera or "camera_base_front_center"
     if camera not in CAMERA_NAMES:
