@@ -32,8 +32,8 @@ const imageExample=()=>wm&&selected
 let videoFps=2, galleryFps=1
 let preferVisibility=wm, usualSky=true, sampleUrl, previewRequest, skyReady=true, visibilityReady=false, maskRequest
 if(wm){
-  $('modes').hidden=true
-  $('hint').textContent='Overlapping windows for long sequences.'
+  $('modes').remove()
+  $('hint').textContent='Single pass over all sampled frames.'
 }else{
   const hosted=document.documentElement.hasAttribute('data-hosted')
   $('maxFrames').max=hosted?'64':''
@@ -279,7 +279,6 @@ function select(example=null,files=[]){
   for(const btn of $('thumbs').children)btn.setAttribute('aria-pressed',btn.dataset.code===example?.[0])
   if(wm){
     $('skyFilter').checked=example?.[3]?false:usualSky
-    $('hint').textContent=example?.[3]?'Aerial · Single pass, sky retained by default.':'Overlapping windows for long sequences.'
   }
   if(imageExample()){
     $('sourceName').textContent=example[1]+' · '+example[2]+' images'
@@ -352,7 +351,7 @@ preview.ondrop=async e=>{
   }catch{status('Cannot read that folder. Try the file picker.')}
 }
 $('clear').onclick=()=>select()
-for(const id of ['kv','vo'])$(id).onclick=()=>{
+if(!wm)for(const id of ['kv','vo'])$(id).onclick=()=>{
   if(mode===id)return
   mode=id
   for(const name of ['kv','vo'])$(name).setAttribute('aria-pressed',name===mode)
@@ -451,8 +450,6 @@ async function runJob(signal,fresh){
   body.append('resolution',$('resolution').value)
   if($('maxFrames').value)body.append('max_frames',$('maxFrames').value)
   body.append('remove_sky',$('skyFilter').checked)
-  if(wm){
-  }
   if(fresh)body.append('fresh','true')
   if(selected)body.append('example',selected[0])
   else for(const file of videoFile?[videoFile]:photos)body.append('files',file)

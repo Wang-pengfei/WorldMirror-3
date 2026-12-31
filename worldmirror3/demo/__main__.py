@@ -90,7 +90,7 @@ class WorldMirrorDemo:
             fps = min(fps, 1.0)
         return InferenceConfig(target_size=size, fps=fps, max_frames=limit, edge_threshold=edge,
                                sky_filter=form.get("remove_sky", str(not aerial).lower()) == "true",
-                               visibility_filter=form.get("visibility", "true") == "true", align=not aerial)
+                               visibility_filter=form.get("visibility", "true") == "true", align=False)
 
     def cache_path(self, pipe, paths, options):
         return None

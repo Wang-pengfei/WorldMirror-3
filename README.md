@@ -184,6 +184,8 @@ After [installation](#quick-start), run either command from the repository root.
   </tr>
 </table>
 
+The WorldMirror 3 web demo processes all sampled frames in a single pass. If GPU memory runs low, reduce the sample rate, frame limit or resolution.
+
 ---
 
 <a id="training"></a>

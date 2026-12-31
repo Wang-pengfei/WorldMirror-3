@@ -184,6 +184,8 @@ python -m delta3r.pipeline \
   </tr>
 </table>
 
+WorldMirror 3 网页仅支持直推，一次处理所有采样帧。显存不足时，请降低采样率、最大帧数或分辨率。
+
 ---
 
 <a id="training"></a>
