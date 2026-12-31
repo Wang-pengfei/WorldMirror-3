@@ -12,7 +12,7 @@ from PIL import Image
 
 from wm_common.align.chunker import OVERLAP, WINDOW_SIZE
 from delta3r import canonical_variant
-from delta3r.weights import MODEL_SHA256, MODEL_WITH_AUX_SHA256, resolve_checkpoint
+from delta3r.weights import MODEL_SHA256, MODEL_WITH_AUX_SHA256, PREVIOUS_SAFETENSORS, resolve_checkpoint
 from wm_common.utils.export import DEFAULT_FORMATS, FORMATS, export_sequence, require_glb
 
 VARIANTS = {
@@ -41,7 +41,7 @@ def identify_checkpoint(checkpoint, expected_variant=None):
     expected_variant = canonical_variant(expected_variant)
     digest = sha256(checkpoint)
     known = [("delta3r", MODEL_SHA256), ("delta3r", MODEL_WITH_AUX_SHA256),
-             *CHECKPOINT_HASHES.items()]
+             *(("delta3r", sha) for sha in PREVIOUS_SAFETENSORS), *CHECKPOINT_HASHES.items()]
     for variant, expected_digest in known:
         if digest == expected_digest:
             if expected_variant is not None and variant != expected_variant:
@@ -57,7 +57,9 @@ def load_weights(model, checkpoint, variant, *, custom=False):
     variant = canonical_variant(variant)
     if variant not in VARIANTS:
         raise ValueError(f"Unknown variant: {variant}")
-    if Path(checkpoint).suffix.lower() == ".safetensors" or Path(checkpoint).name in (MODEL_SHA256, MODEL_WITH_AUX_SHA256):
+    if Path(checkpoint).suffix.lower() == ".safetensors" or Path(checkpoint).name in (
+        MODEL_SHA256, MODEL_WITH_AUX_SHA256, *PREVIOUS_SAFETENSORS
+    ):
         from safetensors.torch import load_file
         state = load_file(str(checkpoint), device="cpu")
         step = None if custom else VARIANTS[variant]

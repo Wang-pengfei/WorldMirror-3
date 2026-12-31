@@ -78,15 +78,15 @@
 | DA3-Giant | OOM | OOM | OOM | OOM | 0.1044 | 2.8318 |
 | **WorldMirror 3** | **0.757** | **0.072** | **0.724** | **238.7** | **0.0447** | **0.4514** |
 
-**[Delta3R](https://huggingface.co/TeslaYang123/Delta3R/blob/4fb9fc2387252e6541a52515664f7f736b636fd8/model.safetensors)** · SpatialBench Dense 和 Oxford Spires 共 119 个场景、66,415 帧。KV 和 VO（重叠窗口与回环）使用同一份公开权重。
+**[Delta3R](https://huggingface.co/TeslaYang123/Delta3R/blob/aecfa713ec6a3b72de876486ab6862c2661fcf8e/model.safetensors)** · SpatialBench Dense 和 Oxford Spires 共 119 个场景、66,415 帧。KV 和 VO（重叠窗口与回环）使用同一份公开权重。
 
 | 方法 | AUC@30° ↑ | 归一化 ATE ↓ | δ₁.₂₅ ↑ | AbsRel ↓ | F-score ↑ | Chamfer 距离 ↓ |
 |---|---:|---:|---:|---:|---:|---:|
 | LingBot-Map | 0.6368 | 0.1807 | 0.8144 | 0.1815 | 0.5052 | 0.1207 |
 | HorizonStream | 0.4526 | 0.2987 | 0.7342 | 0.2728 | 0.2265 | 0.2068 |
 | ABot-Recon | 0.4517 | 0.3386 | 0.7850 | 0.1812 | 0.3992 | 0.2126 |
-| **Delta3R · KV** | 0.6768 | 0.1772 | 0.9133 | **0.1177** | **0.5276** | **0.1095** |
-| **Delta3R · VO** | **0.7302** | **0.1236** | **0.9139** | 0.1464 | 0.5221 | 0.1203 |
+| **Delta3R · KV** | 0.6802 | 0.1695 | **0.9128** | **0.1196** | 0.5136 | **0.1115** |
+| **Delta3R · VO** | **0.7237** | **0.1295** | 0.9074 | 0.1631 | **0.5352** | 0.1168 |
 
 [横向对比两个模型](docs/zh/evaluation.md#shared-dense)时，使用相同的 109 个 Dense 场景。OOM 表示显存不足，横线表示未报告该项结果。粗体标出每列最优值。
 
@@ -218,7 +218,7 @@ python -m wm_common.train --config-name train_tartanair model=delta3r
 | 模型 | 总体 Loss ↓ | AUC@5 ↑ | ATE (m) ↓ | AbsRel ↓ |
 |---|---|---|---|---|
 | WorldMirror 3 | -0.045 → -0.370 | 77.30% → 78.12% | 0.05308 → 0.04914 | 0.05603 → 0.05577 |
-| Delta3R | 0.676 → 0.186 | 62.09% → 64.96% | 0.08465 → 0.08089 | 0.06507 → 0.06295 |
+| Delta3R | 0.907 → 0.291 | 60.66% → 63.17% | 0.09471 → 0.09095 | 0.06498 → 0.06253 |
 
 总体 Loss 比较前后各 20 步的均值。其余指标比较训练前后两段验证片段的均值。
 

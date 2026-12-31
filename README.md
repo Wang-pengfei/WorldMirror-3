@@ -78,15 +78,15 @@ If you find this repository useful, please give us a ⭐ **Star**. It makes our 
 | DA3-Giant | OOM | OOM | OOM | OOM | 0.1044 | 2.8318 |
 | **WorldMirror 3** | **0.757** | **0.072** | **0.724** | **238.7** | **0.0447** | **0.4514** |
 
-**[Delta3R](https://huggingface.co/TeslaYang123/Delta3R/blob/4fb9fc2387252e6541a52515664f7f736b636fd8/model.safetensors)** · SpatialBench Dense and Oxford Spires cover 119 scenes and 66,415 frames. KV and VO (overlapping windows with loop closure) use the same public weights.
+**[Delta3R](https://huggingface.co/TeslaYang123/Delta3R/blob/aecfa713ec6a3b72de876486ab6862c2661fcf8e/model.safetensors)** · SpatialBench Dense and Oxford Spires cover 119 scenes and 66,415 frames. KV and VO (overlapping windows with loop closure) use the same public weights.
 
 | Method | AUC@30° ↑ | ATE<sub>Norm</sub> ↓ | δ₁.₂₅ ↑ | AbsRel ↓ | F-score ↑ | Chamfer distance ↓ |
 |---|---:|---:|---:|---:|---:|---:|
 | LingBot-Map | 0.6368 | 0.1807 | 0.8144 | 0.1815 | 0.5052 | 0.1207 |
 | HorizonStream | 0.4526 | 0.2987 | 0.7342 | 0.2728 | 0.2265 | 0.2068 |
 | ABot-Recon | 0.4517 | 0.3386 | 0.7850 | 0.1812 | 0.3992 | 0.2126 |
-| **Delta3R · KV** | 0.6768 | 0.1772 | 0.9133 | **0.1177** | **0.5276** | **0.1095** |
-| **Delta3R · VO** | **0.7302** | **0.1236** | **0.9139** | 0.1464 | 0.5221 | 0.1203 |
+| **Delta3R · KV** | 0.6802 | 0.1695 | **0.9128** | **0.1196** | 0.5136 | **0.1115** |
+| **Delta3R · VO** | **0.7237** | **0.1295** | 0.9074 | 0.1631 | **0.5352** | 0.1168 |
 
 For a [head-to-head comparison](docs/en/evaluation.md#shared-dense), run both models on the same 109 Dense scenes. OOM means the GPU ran out of memory. A dash indicates an unavailable result. Bold marks the best value in each column shown.
 
@@ -218,7 +218,7 @@ python -m wm_common.train --config-name train_tartanair model=delta3r
 | Model | Total loss ↓ | AUC@5 ↑ | ATE (m) ↓ | AbsRel ↓ |
 |---|---|---|---|---|
 | WorldMirror 3 | -0.045 → -0.370 | 77.30% → 78.12% | 0.05308 → 0.04914 | 0.05603 → 0.05577 |
-| Delta3R | 0.676 → 0.186 | 62.09% → 64.96% | 0.08465 → 0.08089 | 0.06507 → 0.06295 |
+| Delta3R | 0.907 → 0.291 | 60.66% → 63.17% | 0.09471 → 0.09095 | 0.06498 → 0.06253 |
 
 Loss compares the first and last 20 steps by mean. Validation metrics show the two-clip average before and after training.
 

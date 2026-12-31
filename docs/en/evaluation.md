@@ -95,8 +95,8 @@ Open `spatialbench_summary.csv` in the run directory. Find `SCENE_WEIGHTED_MEAN`
 
 | Mode | AUC@30° ↑ | Normalized ATE ↓ | δ < 1.25 ↑ | AbsRel ↓ | F-score ↑ | Chamfer ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| KV | 0.6768 | 0.1772 | 0.9133 | 0.1177 | 0.5276 | 0.1095 |
-| VO | 0.7302 | 0.1236 | 0.9139 | 0.1464 | 0.5221 | 0.1203 |
+| KV | 0.6802 | 0.1695 | 0.9128 | 0.1196 | 0.5136 | 0.1115 |
+| VO | 0.7237 | 0.1295 | 0.9074 | 0.1631 | 0.5352 | 0.1168 |
 
 The [H20 native runs](installation.md#choose-a-backend) cover 66,415 frames. Depth scores use 98 scenes and point cloud scores use 26. Oxford contributes camera metrics only.
 

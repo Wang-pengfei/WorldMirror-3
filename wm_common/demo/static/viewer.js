@@ -51,9 +51,10 @@ function createViewer(stage) {
     }
     depths.sort((a,b)=>a-b)
     const quantile=(arr,q)=>arr[Math.floor((arr.length-1)*q)]
-    const far=4*quantile(depths,.5)
+    const median=quantile(depths,.5)
+    const far=4*median
     let threshold=20
-    if(depths.length>=500&&quantile(depths,.9)>1.25*far){
+    if(depths.length>=500&&quantile(depths,.9)>4.5*median){
       for(let cutoff=20;cutoff<=60;cutoff+=5){
         let kept=0,distant=0
         for(const p of sample){
